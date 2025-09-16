@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual - CSS Global</title>
+    <!-- Adicionando o Tailwind CSS para o ícone de estrela. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+
+        /* Variáveis CSS para tokens de design */
+        
+        :root {
+            --color-text-primary: #1f2937;
+            --color-text-secondary: #4b5563;
+            --color-background: #f9fafb;
+            --color-surface: #ffffff;
+            --color-border: #e5e7eb;
+            --color-accent: #3b82f6;
+            --color-accent-hover: #2563eb;
+            --color-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --color-skeleton-bg: #e5e7eb;
+            --color-skeleton-shine: rgba(255, 255, 255, 0.6);
+            --transition-duration: 200ms;
+        }
+
+        .dark {
+            --color-text-primary: #f9fafb;
+            --color-text-secondary: #d1d5db;
+            --color-background: #111827;
+            --color-surface: #1f2937;
+            --color-border: #374151;
+            --color-accent: #60a5fa;
+            --color-accent-hover: #3b82f6;
+            --color-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+            --color-skeleton-bg: #374151;
+            --color-skeleton-shine: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Estilos Globais */
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            transition: background-color var(--transition-duration), color var(--transition-duration);
+            margin: 0;
+            padding-top: 64px; /* Espaço para a navbar fixa */
+        }
+
+        /* Navbar */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--color-surface);
+            box-shadow: var(--color-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            z-index: 1000;
+            transition: background-color var(--transition-duration), box-shadow var(--transition-duration);
+        }
+
+        .navbar-logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--color-text-primary);
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .theme-icon {
+            font-size: 1.5rem;
+            color: var(--color-text-primary);
+        }
+
+        .cart-badge {
+            background-color: var(--color-accent);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            min-width: 2rem;
+            text-align: center;
+        }
+
+        /* Grid de Produtos */
+
+        .product-grid-container {
+            padding: 1rem;
+        }
+
+        .product-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+
+        @media (min-width: 481px) {
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 769px) {
+            .product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .product-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        /* Card de Produto */
+
+        .product-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            transition: transform var(--transition-duration), box-shadow var(--transition-duration);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--color-shadow);
+        }
+
+        .product-card:focus-within {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .product-card-image-container {
+            width: 100%;
+            padding-top: 100%; /* Proporção 1:1 */
+            position: relative;
+            background-color: #e5e7eb;
+        }
+
+        .product-card-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .product-card-content {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-card-title {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 4;
+            -webkit-box-orient: vertical;
+            line-height: 1.4em;
+            height: 2.8em;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card-price {
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .product-card-rating {
+            color: orange;
+        }
+
+        .product-card-tag {
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .product-card-tag.new {
+            background-color: #10b981;
+        }
+
+        .product-card-tag.promo {
+            background-color: #f59e0b;
+        }
+        
+        /* Botões */
+
+        .btn {
+            padding: 0.75rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--transition-duration), border-color var(--transition-duration), opacity var(--transition-duration);
+            text-align: center;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .btn-solid {
+            background-color: var(--color-accent);
+            color: white;
+        }
+
+        .btn-solid:hover {
+            background-color: var(--color-accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(60, 165, 250, 0.1);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--color-accent);
+        }
+
+        .btn-ghost:hover {
+            background-color: rgba(60, 165, 250, 0.1);
+        }
+        
+        .btn[disabled] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Loading Skeleton */
+
+        .skeleton {
+            animation: pulse 1.5s infinite;
+            background-color: var(--color-skeleton-bg);
+            border-radius: 0.25rem;
+            height: 1.25rem;
+        }
+        
+        .skeleton-image {
+            height: 100%;
+            width: 100%;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar" aria-label="Navegação Principal">
+        <a href="#" class="navbar-logo" aria-label="Página Inicial">Loja.com</a>
+        <div class="navbar-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Alternar Tema Claro/Escuro">
+                <svg id="sun-icon" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg id="moon-icon" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <a href="#" aria-label="Ver Carrinho de Compras">
+                <span id="cart-badge" class="cart-badge" aria-live="polite" aria-label="Número de itens no carrinho: 0">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+
+    <main class="product-grid-container">
+        <div id="product-grid" class="product-grid" aria-live="polite">
+
+            <!-- Cards de produtos serão injetados aqui via JS -->
+
+        </div>
+    </main>
+
+    <script>
+        const products = [
+            { id: 1, title: 'Camiseta Básica de Algodão', price: 'R$ 79,90', rating: 4.5, tag: 'new', imageUrl: 'https://placehold.co/400x400?text=Produto+1' },
+            { id: 2, title: 'Calça Jeans Skinny Elegante', price: 'R$ 159,90', rating: 4.8, tag: 'promo', imageUrl: 'https://placehold.co/400x400?text=Produto+2' },
+            { id: 3, title: 'Jaqueta de Couro Sintético', price: 'R$ 299,90', rating: 4.2, tag: 'new', imageUrl: 'https://placehold.co/400x400?text=Produto+3' },
+            { id: 4, title: 'Tênis Esportivo Pro', price: 'R$ 350,00', rating: 5.0, tag: 'promo', imageUrl: 'https://placehold.co/400x400?text=Produto+4' },
+            { id: 5, title: 'Bolsa de Couro Marrom', price: 'R$ 120,50', rating: 4.7, tag: 'new', imageUrl: 'https://placehold.co/400x400?text=Produto+5' },
+            { id: 6, title: 'Óculos de Sol Clássicos', price: 'R$ 89,90', rating: 4.6, tag: 'promo', imageUrl: 'https://placehold.co/400x400?text=Produto+6' },
+        ];
+        
+        // Simular um atraso de 2 segundos para o loading
+
+        const loadingTime = 2000;
+        const productGrid = document.getElementById('product-grid');
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const cartBadge = document.getElementById('cart-badge');
+        const moonIcon = document.getElementById('moon-icon');
+        const sunIcon = document.getElementById('sun-icon');
+        let cartCount = 0;
+
+        // Função para simular o estado de loading com skeleton
+
+        function renderSkeletons() {
+            productGrid.innerHTML = '';
+            for (let i = 0; i < products.length; i++) {
+                const skeletonCard = document.createElement('div');
+                skeletonCard.className = 'product-card';
+                skeletonCard.innerHTML = `
+                    <div class="product-card-image-container skeleton skeleton-image"></div>
+                    <div class="product-card-content">
+                        <div class="skeleton" style="width: 80%;"></div>
+                        <div class="product-card-details" style="margin-top: 0.5rem;">
+                            <div class="skeleton" style="width: 40%;"></div>
+                            <div class="skeleton" style="width: 20%;"></div>
+                        </div>
+                        <div class="skeleton" style="width: 60%; margin-top: 1rem;"></div>
+                    </div>
+                `;
+                productGrid.appendChild(skeletonCard);
+            }
+        }
+
+        // Função para renderizar os cards de produto
+
+        function renderProducts() {
+            productGrid.innerHTML = '';
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.setAttribute('aria-label', `Produto: ${product.title}`);
+                
+                const isPromo = product.tag === 'promo';
+                const tagClass = isPromo ? 'promo' : 'new';
+                const tagText = isPromo ? 'Promo' : 'Novo';
+                
+                const buttonVariant = product.id % 3 === 0 ? 'ghost' : (product.id % 2 === 0 ? 'outline' : 'solid');
+                const buttonText = 'Adicionar';
+
+                productCard.innerHTML = `
+                    <div class="product-card-image-container">
+                        <img src="${product.imageUrl}" alt="Imagem do produto: ${product.title}" class="product-card-image" loading="lazy">
+                    </div>
+                    <div class="product-card-content">
+                        <div class="flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="product-card-title" aria-label="Título do produto: ${product.title}">${product.title}</h3>
+                                <div class="product-card-details">
+                                    <span class="product-card-price">${product.price}</span>
+                                    <div class="product-card-rating" aria-label="Avaliação: ${product.rating} estrelas">
+                                        <span aria-hidden="true" class="text-yellow-400">★</span> ${product.rating}
+                                    </div>
+                                </div>
+                                <span class="product-card-tag ${tagClass}">${tagText}</span>
+                            </div>
+                            <button class="btn btn-${buttonVariant}" aria-label="Adicionar ${product.title} ao carrinho">
+                                ${buttonText}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // Adicionar o evento de clique ao botão "Adicionar"
+
+                const addButton = productCard.querySelector('.btn');
+                if (addButton) {
+                    addButton.addEventListener('click', () => {
+                        cartCount++;
+                        cartBadge.textContent = cartCount;
+                        cartBadge.setAttribute('aria-label', `Número de itens no carrinho: ${cartCount}`);
+                    });
+                }
+                
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // Função para alternar o tema e persistir no localStorage
+
+        function toggleTheme() {
+            const isDarkMode = body.classList.toggle('dark');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            updateThemeIcons(isDarkMode);
+        }
+
+        // Função para atualizar os ícones do tema
+
+        function updateThemeIcons(isDarkMode) {
+            if (isDarkMode) {
+                moonIcon.style.display = 'none';
+                sunIcon.style.display = 'block';
+            } else {
+                moonIcon.style.display = 'block';
+                sunIcon.style.display = 'none';
+            }
+        }
+
+        // Inicializar o tema
+
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialDark = savedTheme === 'dark' || (savedTheme === null && prefersDark);
+            if (initialDark) {
+                body.classList.add('dark');
+            }
+            updateThemeIcons(initialDark);
+        }
+
+        // Listeners de Evento
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeTheme();
+            renderSkeletons();
+            setTimeout(() => {
+                renderProducts();
+            }, loadingTime);
+            themeToggle.addEventListener('click', toggleTheme);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+01-css-global/
+
+   - App.js
+
+02-css-modules/
+
+   - App.js
+   - Navbar.module.css
+   - ProductCard.module.css
+   - Button.module.css
+   - Skeleton.module.css
+
+03-tailwind/
+
+   - App.js
+
+04-styled-components/
+
+   - App.js
+   - components/
+     - Button.js
+     - ProductCard.js
+     - Navbar.js
+   - theme/
+     - Theme.js

@@ -1,0 +1,9 @@
+
+
+Esta versão utiliza um único arquivo HTML com CSS tradicional dentro de uma tag <style>. 
+
+As classes CSS são aplicadas diretamente aos elementos HTML. 
+
+O tema escuro é manipulado por uma classe .dark no <body>, e o layout é construído com Flexbox e Grid CSS.
+
+

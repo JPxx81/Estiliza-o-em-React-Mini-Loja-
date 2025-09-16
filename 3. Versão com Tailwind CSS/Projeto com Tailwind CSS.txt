@@ -1,0 +1,9 @@
+
+
+Esta é a versão mais compacta e eficiente, utilizando a abordagem de "utility-first" do Tailwind CSS. 
+
+Todo o estilo é aplicado diretamente nas classes dos elementos HTML, incluindo os breakpoints responsivos e as variantes para o tema escuro (prefixo dark:).
+
+
+
+

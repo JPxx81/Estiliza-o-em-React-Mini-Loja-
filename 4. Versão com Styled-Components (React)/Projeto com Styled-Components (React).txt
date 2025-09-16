@@ -1,0 +1,9 @@
+
+
+
+Esta versão utiliza a biblioteca styled-components para o React, que permite escrever CSS diretamente no código JavaScript/JSX. 
+
+
+Essa abordagem oferece componentes de estilo reutilizáveis e a capacidade de usar props para variar o estilo, como demonstrado nos botões e no tema.
+
+

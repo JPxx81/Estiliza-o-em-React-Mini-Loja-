@@ -1,0 +1,9 @@
+
+
+Esta versão foi construída em React, utilizando CSS Modules para escopar os estilos a cada componente. 
+
+Isso evita conflitos de classes e mantém o código mais organizado. 
+
+Todos os componentes e seus estilos são definidos em um único arquivo para demonstração.
+
+
